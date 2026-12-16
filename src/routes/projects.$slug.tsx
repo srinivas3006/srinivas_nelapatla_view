@@ -76,6 +76,7 @@ function ProjectDetail() {
   }
   if (error) throw error;
   if (!project) throw notFound();
+  const links = project.links.filter(({ href }) => href.trim() && href.trim() !== "#");
 
   const others = (allProjects ?? [])
     .filter((p) => p.slug !== project.slug && p.is_published)
@@ -186,11 +187,11 @@ function ProjectDetail() {
               </div>
             )}
 
-            {project.links.length > 0 && (
+            {links.length > 0 && (
               <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
                 <p className="text-xs uppercase tracking-wider text-primary">Links</p>
                 <div className="mt-3 space-y-2">
-                  {project.links.map((l) => (
+                  {links.map((l) => (
                     <a
                       key={l.label}
                       href={l.href}

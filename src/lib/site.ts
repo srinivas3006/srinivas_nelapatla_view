@@ -5,9 +5,9 @@ export const SITE_URL = (
   import.meta.env.VITE_SITE_URL || "https://srinivasnelapatla.netlify.app"
 ).replace(/\/$/, "");
 export const SITE_NAME = "Srinivas Nelapatla";
-export const SITE_TITLE = "Srinivas Nelapatla — Full Stack Developer";
+export const SITE_TITLE = "Srinivas Nelapatla — Frontend & Mobile Application Developer";
 export const SITE_DESCRIPTION =
-  "Portfolio of Srinivas Nelapatla — a Computer Science Engineer building clean, scalable & meaningful digital solutions with Django, Vue and React.";
+  "Explore Srinivas Nelapatla's frontend and mobile work, including Vaaradhi News for Android and the Harglim Publishers bookstore.";
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 /** Title, description, canonical URL and social-preview tags for one page. */

@@ -1,3 +1,4 @@
+import { FeaturedProjects } from "./FeaturedProjects";
 import { responsiveImage } from "@/lib/image";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
@@ -14,6 +15,14 @@ import { categoryLabel, type DbProject } from "@/lib/portfolio-content";
 const HORIZONTAL_MIN_PROJECTS = 4;
 
 export function Projects({ projects }: { projects: DbProject[] }) {
+  return (
+    <section id="work" className="pt-24">
+      <FeaturedProjects />
+      {projects.some((p) => p.is_published) && <OtherProjects projects={projects} />}
+    </section>
+  );
+}
+function OtherProjects({ projects }: { projects: DbProject[] }) {
   const [filter, setFilter] = useState("all");
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const published = projects.filter((p) => p.is_published);
@@ -29,9 +38,8 @@ export function Projects({ projects }: { projects: DbProject[] }) {
   const header = (
     <div className="flex flex-wrap items-end justify-between gap-6">
       <Reveal>
-        <p className="text-xs uppercase tracking-[0.3em] text-primary">✦ Things I've built</p>
         <h2 className="mt-3 font-display text-4xl tracking-tight sm:text-5xl">
-          Featured <em className="italic text-primary">Projects</em>
+          Other <em className="italic text-primary">Projects</em>
         </h2>
       </Reveal>
       {categories.length > 1 && (
@@ -40,6 +48,7 @@ export function Projects({ projects }: { projects: DbProject[] }) {
             {filters.map((f) => (
               <button
                 key={f}
+                aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
                 className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${filter === f ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
@@ -96,7 +105,7 @@ export function Projects({ projects }: { projects: DbProject[] }) {
 
 function ProjectsShell({ children }: { children: ReactNode }) {
   return (
-    <section id="work" className="py-24">
+    <section className="py-24">
       <div className="mx-auto max-w-7xl px-6">{children}</div>
     </section>
   );
@@ -158,12 +167,7 @@ function HorizontalProjects({ header, projects }: { header: ReactNode; projects:
   };
 
   return (
-    <section
-      id="work"
-      ref={outerRef}
-      className="relative"
-      style={{ height: `calc(100vh + ${distance}px)` }}
-    >
+    <section ref={outerRef} className="relative" style={{ height: `calc(100vh + ${distance}px)` }}>
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden py-16">
         <div className="mx-auto w-full max-w-7xl px-6">{header}</div>
         <div

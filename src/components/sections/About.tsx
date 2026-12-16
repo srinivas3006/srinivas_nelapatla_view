@@ -1,3 +1,4 @@
+import { responsiveImage } from "@/lib/image";
 import { Leaf } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { CountUp } from "@/components/motion/CountUp";
@@ -5,7 +6,7 @@ import { Spotlight, TiltCard } from "@/components/motion/Interactive";
 import { getIcon } from "@/lib/icon-map";
 import type { PortfolioContent } from "@/lib/portfolio-content";
 
-export function About({ about }: { about: PortfolioContent["about"] }) {
+export function About({ about, portrait }: { portrait: string; about: PortfolioContent["about"] }) {
   return (
     <section id="about" className="relative py-24">
       <div className="mx-auto max-w-7xl px-6">
@@ -31,6 +32,14 @@ export function About({ about }: { about: PortfolioContent["about"] }) {
 
           <div className="relative">
             <Reveal>
+              <img
+                {...responsiveImage(portrait, [80, 160, 240], "80px")}
+                alt="Srinivas Nelapatla"
+                width={80}
+                height={80}
+                loading="lazy"
+                className="mb-5 size-20 rounded-full object-cover object-top"
+              />
               <h2 className="font-display text-4xl tracking-tight sm:text-5xl">
                 {about.heading} <em className="italic text-primary">{about.italicWord}</em> me.
               </h2>

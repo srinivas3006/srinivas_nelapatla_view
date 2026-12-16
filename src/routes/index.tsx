@@ -20,7 +20,7 @@ import { Footer } from "@/components/sections/Footer";
 import { SECTION_IDS } from "@/components/sections/nav-links";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { portfolioContentQuery, usePortfolioContent, useProjects } from "@/lib/use-portfolio";
-import { DEFAULTS, type PortfolioContent } from "@/lib/portfolio-content";
+import { DEFAULT_HERO_IMAGE, DEFAULTS, type PortfolioContent } from "@/lib/portfolio-content";
 
 export const Route = createFileRoute("/")({
   head: () => pageMeta({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: "/" }),
@@ -57,7 +57,7 @@ function Portfolio() {
       <Nav active={active} />
       <main id="main">
         <Hero hero={c.hero} />
-        <About about={c.about} />
+        <About portrait={c.hero.imageUrl || DEFAULT_HERO_IMAGE} about={c.about} />
         <Skills skills={c.skills} />
         <Projects projects={projects ?? []} />
         <Experience journey={c.journey} />

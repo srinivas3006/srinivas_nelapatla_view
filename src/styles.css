@@ -464,3 +464,14 @@ html:not([data-intro="playing"]) .intro {
 .animate-float-soft {
   animation: float-soft 6s ease-in-out infinite;
 }
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+html.has-custom-cursor dialog[open],
+html.has-custom-cursor dialog[open] * {
+  cursor: auto !important;
+}
+html.has-custom-cursor dialog[open] :is(button, a) {
+  cursor: pointer !important;
+}

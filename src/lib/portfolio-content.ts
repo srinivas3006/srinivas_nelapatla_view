@@ -117,12 +117,12 @@ export type PortfolioContent = {
 // ─────────── defaults ───────────
 
 export const DEFAULT_HERO: HeroContent = {
-  eyebrow: "CSE GRADUATE · BUILDER · LEARNER",
+  eyebrow: "Frontend & Mobile Application Developer",
   headlinePrefix: "I build",
   italicWords: ["clean,", "scalable", "meaningful"],
   headlineSuffix: "digital solutions.",
   subhead:
-    "A motivated Computer Science graduate with hands-on experience in building scalable backend systems and web applications.",
+    "I'm Srinivas Nelapatla. I build mobile apps and websites with Flutter, React and Next.js, from a Telugu news reader to an online bookstore.",
   primaryCta: { label: "Explore My Work", href: "#work" },
   secondaryCta: { label: "Download Resume", href: "/srinivas-nelapatla-resume.pdf" },
   exploring: ["Django REST", "Vue.js", "AI Tools"],
@@ -135,13 +135,13 @@ export const DEFAULT_ABOUT: AboutContent = {
   heading: "A little bit",
   italicWord: "about",
   paragraphs: [
-    "I'm a Computer Science Engineer (2024) with a strong foundation in Data Structures, Algorithms, and Object-Oriented Programming. I have hands-on experience building web applications and REST APIs, and I love turning ideas into reliable software solutions.",
-    "My journey spans from Mechanical Engineering to Computer Science, showing my adaptability and quick learning skills. I enjoy solving problems, building clean systems, and continuously learning modern development and AI-assisted practices.",
+    "I studied computer science at SVEC and now build interfaces for mobile and web. For Vaaradhi News, I worked on how people discover local stories, listen to articles and share reports from their communities.",
+    "I started in mechanical engineering before moving into computer science. My backend experience with Django and REST APIs helps me connect those interfaces to live data.",
   ],
   cards: [
     { icon: "GraduationCap", title: "B.Tech CSE", sub: "SVEC (2021-2024)" },
     { icon: "Briefcase", title: "Backend Intern", sub: "Swalook Global" },
-    { icon: "Code2", title: "Web Developer", sub: "Vue & Django" },
+    { icon: "Code2", title: "Frontend & Mobile", sub: "React, Next.js & Flutter" },
   ],
   stats: [
     { n: "7.59", l: "B.Tech CGPA" },

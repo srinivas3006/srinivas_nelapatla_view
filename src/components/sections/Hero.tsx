@@ -14,7 +14,6 @@ import {
 } from "motion/react";
 import { ArrowRight, Download, MousePointer2, Rocket } from "lucide-react";
 import { Magnetic } from "@/components/motion/Interactive";
-import { useParallax } from "@/lib/pointer";
 import { PlutoInlineGreeting } from "@/components/pluto/PlutoInlineGreeting";
 import defaultSrinivas from "@/assets/srinivas.webp";
 import type { PortfolioContent } from "@/lib/portfolio-content";
@@ -26,8 +25,6 @@ const enter = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
 // of after hydration (fast LCP), and wait for the intro curtain on first visit.
 export function Hero({ hero }: { hero: PortfolioContent["hero"] }) {
   const img = hero.imageUrl || defaultSrinivas;
-  const backdrop = useParallax(-22);
-  const portrait = useParallax(9);
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef);
 
@@ -93,20 +90,13 @@ export function Hero({ hero }: { hero: PortfolioContent["hero"] }) {
             style={enter(0)}
             className="hero-in hero-pop relative mx-auto aspect-[4/5] w-full max-w-md"
           >
-            {/* Depth layers: the backdrop drifts against the cursor, the
-                portrait gently with it. */}
-            <motion.div
-              style={{ x: backdrop.x, y: backdrop.y }}
-              className="animate-blob absolute inset-0 rounded-[50%_50%_45%_45%/55%_55%_45%_45%] bg-gradient-to-b from-accent/40 to-primary/20"
-            />
-            <motion.img
+            <img
               {...responsiveImage(img, [360, 480, 720, 960], "(min-width: 1024px) 448px, 90vw")}
               alt="Srinivas Nelapatla"
-              width={863}
+              width={960}
               height={1200}
               fetchPriority="high"
-              style={{ x: portrait.x, y: portrait.y }}
-              className="relative h-full w-full object-contain object-bottom"
+              className="h-full w-full rounded-3xl object-cover"
             />
           </div>
         </div>
